@@ -5,7 +5,7 @@
     <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/banner-mobile-dark.svg">
     <source media="(max-width: 700px)" srcset="assets/banner-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" alt="reneget — backend-разработчик с уклоном в безопасность" width="100%">
+    <img src="assets/banner-light.svg" alt="reneget — backend-разработчик с фокусом на безопасность" width="100%">
   </picture>
 </p>
 

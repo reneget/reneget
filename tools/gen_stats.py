@@ -132,8 +132,8 @@ def stat_svg(total: int, stars: int, commits: int,
     parts.append("<g>" + "".join(dot_grid(w, h, t["fg"])) + "</g>")
     parts.append(f'<line x1="0" y1="1" x2="{w}" y2="1" stroke="{t["hair"]}"/>')
 
-    parts.append(mono_line(1200, 70, "LANGUAGES / BY PRIMARY LANGUAGE", 9,
-                           t["muted"], 2, "start", 0.55))
+    parts.append(mono_line(1200, 70, "LANGUAGES / BY PRIMARY LANGUAGE", 14,
+                           t["muted"], 0.5, "start", 0.65))
 
     columns = [(total, "PUBLIC REPOS"), (stars, "STARS"), (commits, "COMMITS / 12 MO")]
     for i, (value, label) in enumerate(columns):
@@ -170,8 +170,8 @@ def mobile_svg(total: int, stars: int, commits: int,
         parts.append(mono_line(x, 180, label, 17, t["muted"], 2, "start", 0.75))
 
     parts.append(f'<line x1="40" y1="220" x2="{w - 40}" y2="220" stroke="{t["hair"]}"/>')
-    parts.append(mono_line(40, 256, "LANGUAGES · BY PRIMARY LANGUAGE", 9,
-                           t["muted"], 2, "start", 0.55))
+    parts.append(mono_line(40, 256, "LANGUAGES · BY PRIMARY LANGUAGE", 18,
+                           t["muted"], 1.0, "start", 0.65))
 
     pitch = 9.0
     slots = 22
