@@ -9,16 +9,15 @@
   </picture>
 </p>
 
-Security-minded backend developer. I build CTF platforms and plugins, and the tooling that keeps an event alive.
+Security-minded backend developer. I build CTF challenges and tools, and the tooling that keeps events fun
 
 | | |
 |:--|:--|
 | **ROLE** | Security-minded backend developer |
 | **FOCUS** | CTF infrastructure · Python services · traffic analysis |
-| **STACK** | Python · FastAPI · SQLAlchemy · PostgreSQL · Docker · Linux |
-| **NOW** | CTFd tooling, packet-level analysis, protocol internals |
+| **STACK** | Python · Go · PostgreSQL · Docker · Linux |
+| **NOW** | CTF tooling, packet-level analysis, protocol internals |
 | **BASE** | Tomsk · TUSUR |
-| **CONTACT** | [github.com/reneget](https://github.com/reneget) |
 
 <p align="center">
   <picture>
@@ -42,12 +41,6 @@ Security-minded backend developer. I build CTF platforms and plugins, and the to
     <img src="assets/section-principles-light.svg" alt="02 — principles" width="100%">
   </picture>
 </p>
-
-**Availability before elegance.** A dead service loses points every round; a clever one that returns 500 is not clever.
-
-**Test the failure, not the happy path.** Every bug I have shipped was a path nobody exercised.
-
-**Read the protocol, do not guess it.** A capture is cheaper than a wrong assumption.
 
 <p align="center">
   <picture>
