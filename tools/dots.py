@@ -60,7 +60,7 @@ MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 THEMES = {
     "dark": {
         "bg": "#000000",
-        "fg": "#FFFFFF",
+        "fg": "#EDEDED",
         "hair": "#262626",
         "muted": "#9A9A9A",
     },
