@@ -23,7 +23,6 @@ from dots import (
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
-BADGES = ASSETS / "badges"
 
 WRITTEN: list[tuple[str, int]] = []
 
@@ -78,10 +77,9 @@ def banner(theme: str) -> str:
 
 
 SECTIONS = [
-    ("work", "01", "SELECTED WORK", "03 REPOSITORIES"),
-    ("signal", "02", "SIGNAL", "UPDATED DAILY"),
-    ("principles", "03", "PRINCIPLES", "03 RULES"),
-    ("offclock", "04", "OFF THE CLOCK", "OPTIONAL"),
+    ("signal", "01", "SIGNAL", "UPDATED DAILY"),
+    ("principles", "02", "PRINCIPLES", "03 RULES"),
+    ("offclock", "03", "OFF THE CLOCK", "OPTIONAL"),
 ]
 
 
@@ -123,42 +121,12 @@ def mark(theme: str) -> str:
     return "".join(parts)
 
 
-BADGE_ROWS = [
-    ("python", "PYTHON 3.12"),
-    ("ctfd", "CTFD 3.8.x"),
-    ("tests", "TESTS 57"),
-    ("mit", "LICENSE MIT"),
-    ("docker", "DOCKER"),
-    ("selfhosted", "SELF-HOSTED"),
-]
-
-
-def badge(label: str) -> str:
-    text_w = len(label) * 6.2
-    w = max(70, round(18 + text_w + 18))
-    h = 24
-    parts = [svg_open(w, h, label)]
-    parts.append(
-        f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" '
-        f'fill="#111111" stroke="#2A2A2A"/>'
-    )
-    parts.append('<rect x="8" y="9.5" width="5" height="5" fill="#D71921"/>')
-    parts.append(
-        f'<text x="18" y="15.6" fill="#FFFFFF" font-family="{MONO}" '
-        f'font-size="10" letter-spacing="1">{label}</text>'
-    )
-    parts.append("</svg>")
-    return "".join(parts)
-
-
 def main() -> None:
     for theme in ("dark", "light"):
         emit(ASSETS / f"banner-{theme}.svg", banner(theme))
         emit(ASSETS / f"mark-{theme}.svg", mark(theme))
         for slug, index, title, label in SECTIONS:
             emit(ASSETS / f"section-{slug}-{theme}.svg", section(theme, index, title, label))
-    for name, label in BADGE_ROWS:
-        emit(BADGES / f"{name}.svg", badge(label))
 
     for path, size in WRITTEN:
         print(f"wrote {path} ({size} bytes)")

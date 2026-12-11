@@ -27,51 +27,8 @@ Security-minded backend developer. I build CTF platforms and plugins, and the to
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/section-work-dark.svg">
-    <img src="assets/section-work-light.svg" alt="01 — selected work" width="100%">
-  </picture>
-</p>
-
-### AI_Guard_CTFd
-
-A CTFd plugin that scores how likely a solve was automated — timing, honeypot flags, risk. Built to be argued with, not trusted blindly.
-
-<p>
-  <a href="https://github.com/reneget/AI_Guard_CTFd"><img src="assets/badges/python.svg" alt="Python 3.12" height="24"></a>
-  <a href="https://github.com/reneget/AI_Guard_CTFd"><img src="assets/badges/ctfd.svg" alt="CTFd 3.8.x" height="24"></a>
-  <a href="https://github.com/reneget/AI_Guard_CTFd"><img src="assets/badges/mit.svg" alt="License MIT" height="24"></a>
-</p>
-
-[github.com/reneget/AI_Guard_CTFd](https://github.com/reneget/AI_Guard_CTFd)
-
-### lotus
-
-Self-hosted traffic analyzer for Attack/Defence: a flow timeline you can search, decode and diff.
-
-<p>
-  <a href="https://github.com/reneget/lotus"><img src="assets/badges/python.svg" alt="Python 3.12" height="24"></a>
-  <a href="https://github.com/reneget/lotus"><img src="assets/badges/docker.svg" alt="Docker" height="24"></a>
-  <a href="https://github.com/reneget/lotus"><img src="assets/badges/selfhosted.svg" alt="Self-hosted" height="24"></a>
-</p>
-
-[github.com/reneget/lotus](https://github.com/reneget/lotus)
-
-### CTFd_better_dynamic_score
-
-Dynamic scoring that awards every solve exactly once and never reprices the past. 57 tests across CTFd 3.8.4–3.8.9.
-
-<p>
-  <a href="https://github.com/reneget/CTFd_better_dynamic_score"><img src="assets/badges/python.svg" alt="Python 3.12" height="24"></a>
-  <a href="https://github.com/reneget/CTFd_better_dynamic_score"><img src="assets/badges/ctfd.svg" alt="CTFd 3.8.x" height="24"></a>
-  <a href="https://github.com/reneget/CTFd_better_dynamic_score"><img src="assets/badges/tests.svg" alt="57 tests" height="24"></a>
-</p>
-
-[github.com/reneget/CTFd_better_dynamic_score](https://github.com/reneget/CTFd_better_dynamic_score)
-
-<p align="center">
-  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/section-signal-dark.svg">
-    <img src="assets/section-signal-light.svg" alt="02 — signal" width="100%">
+    <img src="assets/section-signal-light.svg" alt="01 — signal" width="100%">
   </picture>
 </p>
 
@@ -85,7 +42,7 @@ Dynamic scoring that awards every solve exactly once and never reprices the past
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/section-principles-dark.svg">
-    <img src="assets/section-principles-light.svg" alt="03 — principles" width="100%">
+    <img src="assets/section-principles-light.svg" alt="02 — principles" width="100%">
   </picture>
 </p>
 
@@ -98,7 +55,7 @@ Dynamic scoring that awards every solve exactly once and never reprices the past
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/section-offclock-dark.svg">
-    <img src="assets/section-offclock-light.svg" alt="04 — off the clock" width="100%">
+    <img src="assets/section-offclock-light.svg" alt="03 — off the clock" width="100%">
   </picture>
 </p>
 
