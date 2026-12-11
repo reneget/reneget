@@ -35,28 +35,14 @@ Security-minded backend developer. I build CTF challenges and tools, and the too
   </picture>
 </p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/section-principles-dark.svg">
-    <img src="assets/section-principles-light.svg" alt="02 — principles" width="100%">
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/section-offclock-dark.svg">
-    <img src="assets/section-offclock-light.svg" alt="03 — off the clock" width="100%">
-  </picture>
-</p>
-
 <details>
-<summary>EXPAND</summary>
+<summary>Be me</summary>
 
 <p align="center">
   <img src="assets/gosling-sad-gosling.gif" alt="Ryan Gosling crying" width="320">
 </p>
 
-<p align="center">When the checker is green and the flag is still wrong.</p>
+<p align="center">When forensic have a Windows Server .ova</p>
 
 </details>
 
