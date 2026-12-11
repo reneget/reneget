@@ -1,4 +1,4 @@
-<p align="center"><sub>[EN](README.md) · [RU](README.ru.md)</sub></p>
+<p align="center"><sub><a href="README.md">EN</a> · <a href="README.ru.md">RU</a></sub></p>
 
 <p align="center">
   <picture>
