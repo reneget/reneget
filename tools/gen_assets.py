@@ -299,19 +299,28 @@ def dot_text(text: str, x: float, y: float, cell: float, color: str) -> str:
     return "<g>" + "".join(dots(text, x, y, cell, color)) + "</g>"
 
 
-def metrics_desktop(y: float, stats: dict, t: dict) -> tuple[list[str], float]:
-    """Four dot-matrix metric groups in a band under the big numbers."""
+def metrics_desktop(width: int, y: float, stats: dict,
+                    t: dict) -> tuple[list[str], float]:
+    """Four dot-matrix metric groups on an equal four-column grid."""
+    pitch = 352.0
     groups = (
         (str(stats["followers"]), "FOLLOWERS", 96.0),
-        (str(stats["pull_requests"]), "PULL REQUESTS", 400.0),
-        (str(stats["issues"]), "ISSUES", 760.0),
-        (str(stats["since"]), "ACTIVE SINCE", 1100.0),
+        (str(stats["pull_requests"]), "PULL REQUESTS", 96.0 + pitch),
+        (str(stats["issues"]), "ISSUES", 96.0 + 2 * pitch),
+        (str(stats["since"]), "ACTIVE SINCE", 96.0 + 3 * pitch),
     )
     value_cell, label_cell = 7.0, 3.5
     value_h = 7 * value_cell
     label_h = 7 * label_cell
+    right = float(width) - 96
     parts: list[str] = []
-    for value, label, x in groups:
+    for i, (value, label, x) in enumerate(groups):
+        # A label may never reach the next column, and the last one must stay
+        # inside the card margin; failing here is better than a ragged row.
+        label_w = text_width(label, label_cell)
+        assert x + label_w <= right, label
+        if i + 1 < len(groups):
+            assert groups[i + 1][2] - (x + label_w) >= 24, label
         parts.append(dot_text(value, x, y, value_cell, t["fg"]))
         parts.append(dot_text(label, x, y + value_h + 10, label_cell, t["muted"]))
     cy = y + value_h / 2
@@ -326,28 +335,29 @@ def metrics_desktop(y: float, stats: dict, t: dict) -> tuple[list[str], float]:
     return parts, y + value_h + 10 + label_h
 
 
-def metrics_mobile(y: float, stats: dict, t: dict) -> tuple[list[str], float]:
-    """The same four groups as a two-by-two grid on the narrow poster."""
-    value_cell, label_cell = 10.0, 4.5
+def metrics_mobile(width: int, y: float, stats: dict,
+                   t: dict) -> tuple[list[str], float]:
+    """The same four groups as a two-by-two grid, every label on one line."""
+    value_cell, label_cell = 10.0, 3.2
     value_h = 7 * value_cell
-    line_h = 7 * label_cell + 3
+    label_h = 7 * label_cell
+    row_gap = 60.0
     rows = (
-        ((str(stats["followers"]), ("FOLLOWERS",), 40.0),
-         (str(stats["pull_requests"]), ("PULL", "REQUESTS"), 350.0)),
-        ((str(stats["issues"]), ("ISSUES",), 40.0),
-         (str(stats["since"]), ("ACTIVE", "SINCE"), 350.0)),
+        ((str(stats["followers"]), "FOLLOWERS", 40.0),
+         (str(stats["pull_requests"]), "PULL REQUESTS", 360.0)),
+        ((str(stats["issues"]), "ISSUES", 40.0),
+         (str(stats["since"]), "ACTIVE SINCE", 360.0)),
     )
     parts: list[str] = []
     top = y
     for row in rows:
-        lines = max(len(labels) for _, labels, _ in row)
-        for value, labels, x in row:
+        for value, label, x in row:
+            assert x + text_width(label, label_cell) <= width - 8, label
             parts.append(dot_text(value, x, top, value_cell, t["fg"]))
-            for i, label in enumerate(labels):
-                parts.append(dot_text(label, x, top + value_h + 10 + i * line_h,
-                                      label_cell, t["muted"]))
-        top += value_h + 10 + lines * line_h + 36
-    return parts, top - 36
+            parts.append(dot_text(label, x, top + value_h + 10, label_cell,
+                                  t["muted"]))
+        top += value_h + 10 + label_h + row_gap
+    return parts, top - row_gap
 
 
 def stats_block(width: int, margin: int, y: float, stats: dict, t: dict,
@@ -362,7 +372,7 @@ def stats_block(width: int, margin: int, y: float, stats: dict, t: dict,
         for value, label, x in columns:
             parts.append("<g>" + "".join(dots(str(value), x, y, 10, t["fg"])) + "</g>")
             parts.append(mono_line(x, y + 100, label, 15, t["muted"], 3, "start", 0.7))
-        block, y = metrics_mobile(y + 140, stats, t)
+        block, y = metrics_mobile(width, y + 140, stats, t)
         parts += block
         y += 44
         parts.append(mono_line(margin, y, "LANGUAGES · BY PRIMARY LANGUAGE", 16,
@@ -396,7 +406,7 @@ def stats_block(width: int, margin: int, y: float, stats: dict, t: dict,
         parts.append(mono_line(x0, row, name.upper(), 14, t["fg"], 3, "start", 0.9))
         parts.append(mono_line(x1, row, f"{pct}%", 14, t["fg"], 3, "end", 0.9))
         parts += bar(x0, x1, row + 22, count, total, t, pitch=(x1 - x0) / 28)
-    block, end = metrics_desktop(y + 230, stats, t)
+    block, end = metrics_desktop(width, y + 230, stats, t)
     parts += block
     return parts, end
 
