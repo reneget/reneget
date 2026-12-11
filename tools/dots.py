@@ -52,24 +52,16 @@ FONT = {
     "®": [".....", ".....", ".....", ".....", ".....", ".....", "....."],
 }
 
-ACCENT = "#D71921"
-
 MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 
-# Design tokens, one set per GitHub theme.
-THEMES = {
-    "dark": {
-        "bg": "#000000",
-        "fg": "#EDEDED",
-        "hair": "#262626",
-        "muted": "#9A9A9A",
-    },
-    "light": {
-        "bg": "#FFFFFF",
-        "fg": "#0A0A0A",
-        "hair": "#E4E4E4",
-        "muted": "#6B6B6B",
-    },
+# One palette for both GitHub themes: the card is off-white either way, so no
+# colour here depends on prefers-color-scheme.
+THEME = {
+    "bg": "#F2F6F0",
+    "fg": "#253916",
+    "muted": "#5F7350",
+    "hair": "#D8E2CF",
+    "accent": "#4E9B47",
 }
 
 

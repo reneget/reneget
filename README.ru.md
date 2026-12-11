@@ -2,10 +2,8 @@
 
 <p align="center">
   <picture>
-    <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/poster-mobile-ru-dark.svg">
-    <source media="(max-width: 700px)" srcset="assets/poster-mobile-ru-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/poster-ru-dark.svg">
-    <img src="assets/poster-ru-light.svg" alt="reneget — backend-разработчик с фокусом на безопасность: роль, фокус, стек и статистика профиля" width="100%">
+    <source media="(max-width: 700px)" srcset="assets/poster-mobile-ru.svg">
+    <img src="assets/poster-ru.svg" alt="reneget — backend-разработчик с фокусом на безопасность: роль, фокус, стек и статистика профиля" width="100%">
   </picture>
 </p>
 

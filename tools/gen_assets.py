@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render the reneget profile poster.
 
-One SVG per language, theme and width holds the whole profile: header band,
+One SVG per language and width holds the whole profile: header band,
 intro, spec sheet and statistics. The README embeds that single poster, so the
 page is one canvas instead of a stack of block images.
 
@@ -20,9 +20,8 @@ import sys
 from pathlib import Path
 
 from dots import (
-    ACCENT,
     MONO,
-    THEMES,
+    THEME,
     dot_grid,
     dots,
     mono_line,
@@ -36,7 +35,7 @@ STATS = ASSETS / "stats.json"
 
 SANS = '-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'
 
-ACTIVE_LANGS: tuple[str, ...] = ("", "ru-")
+ACTIVE_LANGS: tuple[str, ...] = ("en", "ru")
 
 WRITTEN: list[tuple[str, int]] = []
 
@@ -60,7 +59,7 @@ WIDTHS = {
 }
 
 COPY = {
-    "": {
+    "en": {
         "intro": (
             "Security-minded backend developer.",
             "I build CTF challenges and tools, and the infrastructure that keeps events fun.",
@@ -75,7 +74,7 @@ COPY = {
         "alt": ("reneget — security-minded backend developer: role, focus, stack "
                 "and profile statistics"),
     },
-    "ru-": {
+    "ru": {
         "intro": (
             "Backend-разработчик с уклоном в безопасность.",
             "Делаю CTF-задания и инструменты, а также инфраструктуру, без которой "
@@ -204,7 +203,7 @@ def header(width: int, t: dict, mobile: bool) -> tuple[list[str], int]:
         parts.append("<g>" + "".join(dots("RENEGET", x, y, cell, t["fg"])) + "</g>")
         parts.append(
             f'<circle cx="{x + tw + cell:.1f}" cy="{y + 6.5 * cell:.1f}" '
-            f'r="{cell * 0.5:.1f}" fill="{ACCENT}"/>'
+            f'r="{cell * 0.5:.1f}" fill="{t["accent"]}"/>'
         )
         parts.append(mono_line(width - margin, 182, "PROFILE / 2026", 13, t["muted"], 3,
                                "end", 0.7))
@@ -215,7 +214,7 @@ def header(width: int, t: dict, mobile: bool) -> tuple[list[str], int]:
         strip = []
         for i in range(n):
             r = 4.0 if i % 4 == 0 else 2.4
-            color = ACCENT if i == 5 else t["fg"]
+            color = t["accent"] if i == 5 else t["fg"]
             op = 1.0 if i in (5, 15) else 0.35
             strip.append(f'<circle cx="{sx:.0f}" cy="{cy}" r="{r}" fill="{color}" '
                          f'opacity="{op}"/>')
@@ -231,7 +230,7 @@ def header(width: int, t: dict, mobile: bool) -> tuple[list[str], int]:
     parts.append("<g>" + "".join(dots("RENEGET", x, y, cell, t["fg"])) + "</g>")
     parts.append(
         f'<circle cx="{x + tw + cell:.1f}" cy="{y + 6.5 * cell:.1f}" '
-        f'r="{cell * 0.5:.1f}" fill="{ACCENT}"/>'
+        f'r="{cell * 0.5:.1f}" fill="{t["accent"]}"/>'
     )
     cy = y + 7 * cell / 2
     parts.append(mono_line(width - 96, cy - 6, "PROFILE / 2026", 15, t["muted"], 4,
@@ -243,7 +242,7 @@ def header(width: int, t: dict, mobile: bool) -> tuple[list[str], int]:
     strip = []
     for i in range(38):
         r = 5.2 if i % 4 == 0 else 3.0
-        color = ACCENT if i == 9 else t["fg"]
+        color = t["accent"] if i == 9 else t["fg"]
         op = 1.0 if i in (9, 25) else 0.35
         strip.append(f'<circle cx="{sx}" cy="342" r="{r}" fill="{color}" '
                      f'opacity="{op}"/>')
@@ -279,7 +278,7 @@ def section_band(width: int, margin: int, y: float, index: str, title: str,
     h = 140
     parts = [hairline(0, y, width, t)]
     if mobile:
-        parts.append("<g>" + "".join(dots(index, margin, y + 58, 3.5, ACCENT)) + "</g>")
+        parts.append("<g>" + "".join(dots(index, margin, y + 58, 3.5, t["accent"])) + "</g>")
         parts.append("<g>" + "".join(
             dots(title, margin + 56, y + 52, 6, t["fg"])) + "</g>")
         parts.append(mono_line(width - margin, y + 34, label, 11, t["muted"], 3,
@@ -288,7 +287,7 @@ def section_band(width: int, margin: int, y: float, index: str, title: str,
         title_cell, idx_cell = 9, 5
         ttop = y + (h - 7 * title_cell) / 2
         itop = y + (h - 7 * idx_cell) / 2
-        parts.append("<g>" + "".join(dots(index, margin, itop, idx_cell, ACCENT)) + "</g>")
+        parts.append("<g>" + "".join(dots(index, margin, itop, idx_cell, t["accent"])) + "</g>")
         parts.append("<g>" + "".join(
             dots(title, margin + 84, ttop, title_cell, t["fg"])) + "</g>")
         parts.append(mono_line(width - margin, y + h / 2 + 4, label, 12, t["muted"], 3,
@@ -322,7 +321,7 @@ def metrics_desktop(y: float, stats: dict, t: dict) -> tuple[list[str], float]:
         nxt = groups[i + 1][2]
         parts.append(
             f'<circle cx="{(end + nxt) / 2:.1f}" cy="{cy:.1f}" r="4" '
-            f'fill="{ACCENT}"/>'
+            f'fill="{t["accent"]}"/>'
         )
     return parts, y + value_h + 10 + label_h
 
@@ -409,7 +408,7 @@ def bar(x0: float, x1: float, y: float, count: int, total: int, t: dict,
     r = pitch * 0.24
     out = []
     for j in range(slots):
-        color = ACCENT if j < filled else t["hair"]
+        color = t["accent"] if j < filled else t["hair"]
         out.append(f'<circle cx="{x0 + pitch * (j + 0.5):.1f}" cy="{y:.1f}" '
                    f'r="{r:.2f}" fill="{color}" opacity="1"/>')
     return out
@@ -428,7 +427,7 @@ def bottom(width: int, margin: int, y: float, t: dict,
         r = 4.0 if mobile else 5.2
         if i % 4 != 0:
             r = 2.4 if mobile else 3.0
-        color = ACCENT if i == 5 else t["fg"]
+        color = t["accent"] if i == 5 else t["fg"]
         op = 1.0 if i in (5, 15) else 0.35
         strip.append(f'<circle cx="{sx:.0f}" cy="{cy:.0f}" r="{r}" fill="{color}" '
                      f'opacity="{op}"/>')
@@ -437,8 +436,8 @@ def bottom(width: int, margin: int, y: float, t: dict,
     return parts, int(round(cy + 6 + 48))
 
 
-def poster(lang: str, theme: str, width: int, stats: dict) -> str:
-    t = THEMES[theme]
+def poster(lang: str, width: int, stats: dict) -> str:
+    t = THEME
     copy = COPY[lang]
     mobile = width < 900
     margin = 40 if mobile else 96
@@ -479,8 +478,8 @@ def poster(lang: str, theme: str, width: int, stats: dict) -> str:
     parts += block
 
     # Rounded card: everything paints inside the clip, the edge stays
-    # transparent so the page background shows through, then the accent
-    # outline and the inner hairline sit on top.
+    # transparent so the page background shows through, then two neutral
+    # strokes (outer muted, inner hairline) draw the border.
     radius = 20 if mobile else 28
     inner = radius - 6
     head_parts = [
@@ -494,8 +493,8 @@ def poster(lang: str, theme: str, width: int, stats: dict) -> str:
     tail_parts = [
         "</g>",
         f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" '
-        f'rx="{radius - 1}" ry="{radius - 1}" fill="none" stroke="{ACCENT}" '
-        f'stroke-width="2" opacity="0.55"/>',
+        f'rx="{radius - 1}" ry="{radius - 1}" fill="none" stroke="{t["muted"]}" '
+        f'stroke-width="2" opacity="0.45"/>',
         f'<rect x="6" y="6" width="{width - 12}" height="{height - 12}" '
         f'rx="{inner}" ry="{inner}" fill="none" stroke="{t["hair"]}" '
         f'stroke-width="1"/>',
@@ -510,11 +509,8 @@ def render_all(stats: dict | None = None,
     if stats is None:
         stats = load_stats()
     for lang in langs:
-        for theme in ("dark", "light"):
-            emit(ASSETS / f"poster-{lang}{theme}.svg",
-                 poster(lang, theme, 1600, stats))
-            emit(ASSETS / f"poster-mobile-{lang}{theme}.svg",
-                 poster(lang, theme, 640, stats))
+        emit(ASSETS / f"poster-{lang}.svg", poster(lang, 1600, stats))
+        emit(ASSETS / f"poster-mobile-{lang}.svg", poster(lang, 640, stats))
 
 
 def main() -> int:
