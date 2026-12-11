@@ -7,7 +7,6 @@ Pure standard library, deterministic: two runs produce byte-identical files.
 
 from __future__ import annotations
 
-import math
 from pathlib import Path
 
 from dots import (
@@ -97,34 +96,9 @@ def section(theme: str, index: str, title: str, label: str) -> str:
     return "".join(parts)
 
 
-def mark(theme: str) -> str:
-    t = THEMES[theme]
-    size = 192
-    cx = cy = size / 2
-    parts = [svg_open(size, size, "reneget mark")]
-    for radius in (24, 42, 60, 78):
-        count = max(10, round(2 * math.pi * radius / 13))
-        for i in range(count):
-            angle = 2 * math.pi * i / count
-            px = cx + radius * math.cos(angle)
-            py = cy + radius * math.sin(angle)
-            # Clear a slot for the red dot on the outer ring (3 o'clock).
-            if radius == 78 and abs(angle) < 0.3:
-                continue
-            parts.append(
-                f'<circle cx="{px:.2f}" cy="{py:.2f}" r="2.2" '
-                f'fill="{t["fg"]}" opacity="0.9"/>'
-            )
-    parts.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="3.5" fill="{t["fg"]}"/>')
-    parts.append(f'<circle cx="{cx + 78:.0f}" cy="{cy:.0f}" r="5.0" fill="{ACCENT}"/>')
-    parts.append("</svg>")
-    return "".join(parts)
-
-
 def main() -> None:
     for theme in ("dark", "light"):
         emit(ASSETS / f"banner-{theme}.svg", banner(theme))
-        emit(ASSETS / f"mark-{theme}.svg", mark(theme))
         for slug, index, title, label in SECTIONS:
             emit(ASSETS / f"section-{slug}-{theme}.svg", section(theme, index, title, label))
 

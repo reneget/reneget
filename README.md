@@ -9,13 +9,6 @@
 
 Security-minded backend developer. I build CTF platforms and plugins, and the tooling that keeps an event alive.
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/mark-dark.svg">
-    <img src="assets/mark-light.svg" alt="reneget mark" width="96">
-  </picture>
-</p>
-
 | | |
 |:--|:--|
 | **ROLE** | Security-minded backend developer |

@@ -9,13 +9,6 @@
 
 Backend-разработчик с уклоном в безопасность. Делаю CTF-платформы и плагины, а также инструменты, без которых ивент не выживает.
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/mark-dark.svg">
-    <img src="assets/mark-light.svg" alt="знак reneget" width="96">
-  </picture>
-</p>
-
 | | |
 |:--|:--|
 | **ROLE** | Security-minded backend-разработчик |
