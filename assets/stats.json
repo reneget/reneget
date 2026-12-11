@@ -1,23 +1,23 @@
 {
-  "repos": 33,
+  "repos": 20,
   "stars": 5,
-  "commits": 191,
+  "commits": 193,
   "followers": 12,
-  "pull_requests": 1,
+  "pull_requests": 0,
   "issues": 0,
   "since": 2023,
   "languages": [
     [
       "Python",
-      19
+      13
     ],
     [
-      "Go",
-      3
+      "HTML",
+      2
     ],
     [
       "C#",
-      2
+      1
     ]
   ]
 }
