@@ -165,24 +165,6 @@ def hairline(x1: float, y: float, x2: float, t: dict) -> str:
             f'stroke="{t["hair"]}"/>')
 
 
-def mono_segments(text: str, max_w: float, size: float,
-                  tracking: float) -> list[str]:
-    """Wrap a `` · ``-joined mono strip on segment boundaries."""
-    advance = 0.6 * size + tracking
-    lines: list[str] = []
-    cur = ""
-    for segment in text.split(" · "):
-        candidate = segment if not cur else f"{cur} · {segment}"
-        if cur and len(candidate) * advance > max_w:
-            lines.append(cur)
-            cur = segment
-        else:
-            cur = candidate
-    if cur:
-        lines.append(cur)
-    return lines
-
-
 def load_stats() -> dict:
     """Read assets/stats.json; never invent numbers."""
     if not STATS.exists():
@@ -314,16 +296,65 @@ def section_band(width: int, margin: int, y: float, index: str, title: str,
     return parts, y + h
 
 
-def micro_strip(stats: dict) -> str:
-    return (f"FOLLOWERS {stats['followers']} · PULL REQUESTS {stats['pull_requests']}"
-            f" · ISSUES {stats['issues']} · ACTIVE SINCE {stats['since']}")
+def dot_text(text: str, x: float, y: float, cell: float, color: str) -> str:
+    return "<g>" + "".join(dots(text, x, y, cell, color)) + "</g>"
+
+
+def metrics_desktop(y: float, stats: dict, t: dict) -> tuple[list[str], float]:
+    """Four dot-matrix metric groups in a band under the big numbers."""
+    groups = (
+        (str(stats["followers"]), "FOLLOWERS", 96.0),
+        (str(stats["pull_requests"]), "PULL REQUESTS", 400.0),
+        (str(stats["issues"]), "ISSUES", 760.0),
+        (str(stats["since"]), "ACTIVE SINCE", 1100.0),
+    )
+    value_cell, label_cell = 7.0, 3.5
+    value_h = 7 * value_cell
+    label_h = 7 * label_cell
+    parts: list[str] = []
+    for value, label, x in groups:
+        parts.append(dot_text(value, x, y, value_cell, t["fg"]))
+        parts.append(dot_text(label, x, y + value_h + 10, label_cell, t["muted"]))
+    cy = y + value_h / 2
+    for i in range(len(groups) - 1):
+        _, label, x = groups[i]
+        end = x + text_width(label, label_cell)
+        nxt = groups[i + 1][2]
+        parts.append(
+            f'<circle cx="{(end + nxt) / 2:.1f}" cy="{cy:.1f}" r="4" '
+            f'fill="{ACCENT}"/>'
+        )
+    return parts, y + value_h + 10 + label_h
+
+
+def metrics_mobile(y: float, stats: dict, t: dict) -> tuple[list[str], float]:
+    """The same four groups as a two-by-two grid on the narrow poster."""
+    value_cell, label_cell = 10.0, 4.5
+    value_h = 7 * value_cell
+    line_h = 7 * label_cell + 3
+    rows = (
+        ((str(stats["followers"]), ("FOLLOWERS",), 40.0),
+         (str(stats["pull_requests"]), ("PULL", "REQUESTS"), 350.0)),
+        ((str(stats["issues"]), ("ISSUES",), 40.0),
+         (str(stats["since"]), ("ACTIVE", "SINCE"), 350.0)),
+    )
+    parts: list[str] = []
+    top = y
+    for row in rows:
+        lines = max(len(labels) for _, labels, _ in row)
+        for value, labels, x in row:
+            parts.append(dot_text(value, x, top, value_cell, t["fg"]))
+            for i, label in enumerate(labels):
+                parts.append(dot_text(label, x, top + value_h + 10 + i * line_h,
+                                      label_cell, t["muted"]))
+        top += value_h + 10 + lines * line_h + 36
+    return parts, top - 36
 
 
 def stats_block(width: int, margin: int, y: float, stats: dict, t: dict,
                 mobile: bool) -> tuple[list[str], float]:
     total = stats["repos"]
     parts: list[str] = []
-    strip_text = micro_strip(stats)
 
     if mobile:
         columns = [(stats["repos"], "PUBLIC REPOS", 40),
@@ -332,11 +363,9 @@ def stats_block(width: int, margin: int, y: float, stats: dict, t: dict,
         for value, label, x in columns:
             parts.append("<g>" + "".join(dots(str(value), x, y, 10, t["fg"])) + "</g>")
             parts.append(mono_line(x, y + 100, label, 15, t["muted"], 3, "start", 0.7))
-        y += 100 + 44
-        for i, line in enumerate(mono_segments(strip_text, width - 2 * margin, 14, 2.5)):
-            parts.append(mono_line(margin, y + i * 24, line, 14, t["muted"], 2.5,
-                                   "start", 0.65))
-        y += (len(mono_segments(strip_text, width - 2 * margin, 14, 2.5)) - 1) * 24 + 44
+        block, y = metrics_mobile(y + 140, stats, t)
+        parts += block
+        y += 44
         parts.append(mono_line(margin, y, "LANGUAGES · BY PRIMARY LANGUAGE", 16,
                                t["muted"], 3, "start", 0.65))
         y += 46
@@ -358,7 +387,6 @@ def stats_block(width: int, margin: int, y: float, stats: dict, t: dict,
     for value, label, x in columns:
         parts.append("<g>" + "".join(dots(str(value), x, y, 13, t["fg"])) + "</g>")
         parts.append(mono_line(x, y + 119, label, 12, t["muted"], 3, "start", 0.7))
-    parts.append(mono_line(96, y + 158, strip_text, 14, t["muted"], 3, "start", 0.65))
 
     x0, x1 = 1152.0, float(width - margin)
     parts.append(mono_line(x0, y + 12, "LANGUAGES / BY PRIMARY LANGUAGE", 14,
@@ -369,7 +397,9 @@ def stats_block(width: int, margin: int, y: float, stats: dict, t: dict,
         parts.append(mono_line(x0, row, name.upper(), 14, t["fg"], 3, "start", 0.9))
         parts.append(mono_line(x1, row, f"{pct}%", 14, t["fg"], 3, "end", 0.9))
         parts += bar(x0, x1, row + 22, count, total, t, pitch=(x1 - x0) / 28)
-    return parts, y + 210
+    block, end = metrics_desktop(y + 230, stats, t)
+    parts += block
+    return parts, end
 
 
 def bar(x0: float, x1: float, y: float, count: int, total: int, t: dict,
