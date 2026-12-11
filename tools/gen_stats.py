@@ -132,6 +132,9 @@ def stat_svg(total: int, stars: int, commits: int,
     parts.append("<g>" + "".join(dot_grid(w, h, t["fg"])) + "</g>")
     parts.append(f'<line x1="0" y1="1" x2="{w}" y2="1" stroke="{t["hair"]}"/>')
 
+    parts.append(mono_line(1200, 70, "LANGUAGES / BY PRIMARY LANGUAGE", 9,
+                           t["muted"], 2, "start", 0.55))
+
     columns = [(total, "PUBLIC REPOS"), (stars, "STARS"), (commits, "COMMITS / 12 MO")]
     for i, (value, label) in enumerate(columns):
         parts += number_block(value, 96 + i * 364, label, t, 330)
@@ -143,6 +146,52 @@ def stat_svg(total: int, stars: int, commits: int,
     parts.append("</svg>")
     return "".join(parts)
 
+
+
+def mobile_svg(total: int, stars: int, commits: int,
+               ranked: list[tuple[str, int]], theme: str, alt: str) -> str:
+    """Art-directed 640x600 sheet: stacked metrics and wide language rows."""
+    t = THEMES[theme]
+    w, h = 640, 600
+    parts = [svg_open(w, h, alt)]
+    parts.append(f'<rect width="{w}" height="{h}" fill="{t["bg"]}"/>')
+    parts.append("<g>" + "".join(dot_grid(w, h, t["fg"], pitch=24, r=1.1,
+                                         opacity=0.07)) + "</g>")
+    parts.append(f'<line x1="0" y1="1" x2="{w}" y2="1" stroke="{t["hair"]}"/>')
+
+    columns = [(total, "PUBLIC REPOS", 40), (stars, "STARS", 220),
+               (commits, "COMMITS / 12 MO", 390)]
+    for value, label, x in columns:
+        text = str(value)
+        cell = 12.0
+        if text_width(text, cell) > 200:
+            cell = 200 / (len(text) * 5 + max(0, len(text) - 1))
+        parts.append("<g>" + "".join(dots(text, x, 60, cell, t["fg"])) + "</g>")
+        parts.append(mono_line(x, 180, label, 17, t["muted"], 2, "start", 0.75))
+
+    parts.append(f'<line x1="40" y1="220" x2="{w - 40}" y2="220" stroke="{t["hair"]}"/>')
+    parts.append(mono_line(40, 256, "LANGUAGES · BY PRIMARY LANGUAGE", 9,
+                           t["muted"], 2, "start", 0.55))
+
+    pitch = 9.0
+    slots = 22
+    for i, (name, count) in enumerate(ranked):
+        label_y = 330 + i * 100
+        bar_y = label_y + 20
+        pct = round(count / total * 100) if total else 0
+        parts.append(mono_line(40, label_y, name.upper()[:12], 20, t["fg"], 2,
+                               "start", 0.9))
+        parts.append(mono_line(w - 40, label_y, f"{pct}%", 20, t["fg"], 2,
+                               "end", 0.9))
+        filled = round(count / total * slots) if total else 0
+        for j in range(slots):
+            color = ACCENT if j < filled else t["hair"]
+            parts.append(
+                f'<circle cx="{40 + j * pitch:.1f}" cy="{bar_y}" r="{pitch * 0.42:.2f}" '
+                f'fill="{color}" opacity="1"/>'
+            )
+    parts.append("</svg>")
+    return "".join(parts)
 
 def emit(path: Path, markup: str) -> None:
     data = markup + "\n"
@@ -167,6 +216,10 @@ def main() -> int:
            "12 months, top languages")
     emit(ASSETS / "stats-dark.svg", stat_svg(total, stars, commits, ranked, "dark", alt))
     emit(ASSETS / "stats-light.svg", stat_svg(total, stars, commits, ranked, "light", alt))
+    emit(ASSETS / "stats-mobile-dark.svg",
+         mobile_svg(total, stars, commits, ranked, "dark", alt))
+    emit(ASSETS / "stats-mobile-light.svg",
+         mobile_svg(total, stars, commits, ranked, "light", alt))
 
     for path, size in WRITTEN:
         print(f"wrote {path} ({size} bytes)")

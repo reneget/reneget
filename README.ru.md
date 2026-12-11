@@ -2,6 +2,8 @@
 
 <p align="center">
   <picture>
+    <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/banner-mobile-dark.svg">
+    <source media="(max-width: 700px)" srcset="assets/banner-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
     <img src="assets/banner-light.svg" alt="reneget — backend-разработчик с уклоном в безопасность" width="100%">
   </picture>
@@ -11,7 +13,7 @@ Backend-разработчик с уклоном в безопасность. Д
 
 | | |
 |:--|:--|
-| **ROLE** | Security-minded backend-разработчик |
+| **ROLE** | Backend-разработчик с фокусом на безопасность |
 | **FOCUS** | CTF-инфраструктура · Python-сервисы · анализ трафика |
 | **STACK** | Python · FastAPI · SQLAlchemy · PostgreSQL · Docker · Linux |
 | **NOW** | Инструменты для CTFd, разбор трафика на уровне пакетов, внутренности протоколов |
@@ -27,6 +29,8 @@ Backend-разработчик с уклоном в безопасность. Д
 
 <p align="center">
   <picture>
+    <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/stats-mobile-dark.svg">
+    <source media="(max-width: 700px)" srcset="assets/stats-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
     <img src="assets/stats-light.svg" alt="статистика профиля: публичные репозитории, звёзды, коммиты за последние 12 месяцев, основные языки" width="100%">
   </picture>
@@ -53,7 +57,7 @@ Backend-разработчик с уклоном в безопасность. Д
 </p>
 
 <details>
-<summary>OFF THE CLOCK</summary>
+<summary>РАЗВЕРНУТЬ</summary>
 
 <p align="center">
   <img src="assets/gosling-sad-gosling.gif" alt="Райан Гослинг плачет" width="320">

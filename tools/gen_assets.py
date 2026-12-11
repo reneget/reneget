@@ -96,9 +96,42 @@ def section(theme: str, index: str, title: str, label: str) -> str:
     return "".join(parts)
 
 
+def banner_mobile(theme: str) -> str:
+    """Art-directed 800x300 banner: wordmark, grid and glyph strip, no labels."""
+    t = THEMES[theme]
+    w, h = 800, 300
+    cell = 18.0
+    tw = text_width("RENEGET", cell)
+    x = (w - (tw + cell + cell * 0.5)) / 2
+    y = (h - 7 * cell) / 2 - 7
+
+    parts = [svg_open(w, h, "reneget")]
+    parts.append(f'<rect width="{w}" height="{h}" fill="{t["bg"]}"/>')
+    parts.append("<g>" + "".join(dot_grid(w, h, t["fg"], pitch=24, r=1.1,
+                                         opacity=0.07)) + "</g>")
+    parts.append("<g>" + "".join(dots("RENEGET", x, y, cell, t["fg"])) + "</g>")
+    parts.append(
+        f'<circle cx="{x + tw + cell:.1f}" cy="{y + 6.5 * cell:.1f}" '
+        f'r="{cell * 0.5:.1f}" fill="{ACCENT}"/>'
+    )
+    parts.append(f'<line x1="24" y1="226" x2="{w - 24}" y2="226" stroke="{t["hair"]}"/>')
+    strip = []
+    sx = 24.0
+    for i in range(38):
+        r = 4.0 if i % 4 == 0 else 2.4
+        color = ACCENT if i == 9 else t["fg"]
+        op = 1.0 if i in (9, 25) else 0.35
+        strip.append(f'<circle cx="{sx:.0f}" cy="260" r="{r}" fill="{color}" opacity="{op}"/>')
+        sx += 20
+    parts.append("<g>" + "".join(strip) + "</g>")
+    parts.append("</svg>")
+    return "".join(parts)
+
+
 def main() -> None:
     for theme in ("dark", "light"):
         emit(ASSETS / f"banner-{theme}.svg", banner(theme))
+        emit(ASSETS / f"banner-mobile-{theme}.svg", banner_mobile(theme))
         for slug, index, title, label in SECTIONS:
             emit(ASSETS / f"section-{slug}-{theme}.svg", section(theme, index, title, label))
 
