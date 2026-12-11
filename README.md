@@ -16,7 +16,7 @@
   <img src="assets/gosling-sad-gosling.gif" alt="Ryan Gosling crying" width="320">
 </p>
 
-<p align="center">When the only forensic artifact is a Windows Server .ova.</p>
+<p align="center">When forensics have only a Windows Server .ova</p>
 
 </details>
 
