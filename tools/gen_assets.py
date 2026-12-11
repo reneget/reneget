@@ -448,12 +448,30 @@ def poster(lang: str, theme: str, width: int, stats: dict) -> str:
     block, height = bottom(width, margin, y, t, mobile)
     parts += block
 
+    # Rounded card: everything paints inside the clip, the edge stays
+    # transparent so the page background shows through, then the accent
+    # outline and the inner hairline sit on top.
+    radius = 20 if mobile else 28
+    inner = radius - 6
     head_parts = [
         svg_open(width, height, copy["alt"]),
+        f'<defs><clipPath id="card"><rect x="0" y="0" width="{width}" '
+        f'height="{height}" rx="{radius}" ry="{radius}"/></clipPath></defs>',
+        '<g clip-path="url(#card)">',
         f'<rect width="{width}" height="{height}" fill="{t["bg"]}"/>',
         "<g>" + "".join(dot_grid(width, height, t["fg"])) + "</g>",
     ]
-    return "".join(head_parts + parts + ["</svg>"])
+    tail_parts = [
+        "</g>",
+        f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" '
+        f'rx="{radius - 1}" ry="{radius - 1}" fill="none" stroke="{ACCENT}" '
+        f'stroke-width="2" opacity="0.55"/>',
+        f'<rect x="6" y="6" width="{width - 12}" height="{height - 12}" '
+        f'rx="{inner}" ry="{inner}" fill="none" stroke="{t["hair"]}" '
+        f'stroke-width="1"/>',
+        "</svg>",
+    ]
+    return "".join(head_parts + parts + tail_parts)
 
 
 def render_all(stats: dict | None = None,
