@@ -54,14 +54,14 @@ FONT = {
 
 MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 
-# One palette for both GitHub themes: the card is off-white either way, so no
-# colour here depends on prefers-color-scheme.
+# One palette for both GitHub themes: the card is a dark slab either way, so
+# no colour here depends on prefers-color-scheme.
 THEME = {
-    "bg": "#F2F6F0",
-    "fg": "#253916",
-    "muted": "#5F7350",
-    "hair": "#D8E2CF",
-    "accent": "#4E9B47",
+    "bg": "#0D0A0B",
+    "fg": "#F3EFF5",
+    "muted": "#9C9CA5",
+    "hair": "#454955",
+    "accent": "#72B01D",
 }
 
 
